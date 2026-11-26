@@ -1,12 +1,410 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Home</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="index,follow">
-  <meta name="generator" content="GrapesJS Studio">
-  <link rel="stylesheet" href="./style.css">
-  </head>
-  <body><div class="welcome-page gjs-t-body"><header class="welcome-header"><a href="#home" class="welcome-logo">studio<span class="welcome-logo-dot">.</span></a><a href="#start" class="welcome-nav gjs-t-link">Your canvas ↘</a></header><main id="home"><section class="welcome-hero"><div class="welcome-copy"><p class="eyebrow">WELCOME TO YOUR WEBSITE</p><h1 class="welcome-title gjs-t-h1">Make it <em class="welcome-title-accent">your own.</em></h1><p class="welcome-intro">Your next idea starts here. A few changes can make this space completely yours.</p><a href="#start" class="welcome-button gjs-t-button">Start exploring <span class="welcome-button-icon">↗</span></a></div><div aria-hidden="true" class="welcome-art"><div class="art-halo"></div><div class="art-shadow"></div><div class="art-sheet art-sheet--back"></div><div class="art-sheet art-sheet--middle"></div><div class="art-sheet art-sheet--front"><div class="art-window"><div class="art-orb"></div><span class="art-spark">✦</span></div><div class="art-caption"><span>HELLO, WORLD.</span><span>↗</span></div></div><div class="art-pebble"></div></div></section><section id="start" class="welcome-notes"><article class="welcome-note gjs-t-border"><span class="note-number">01 / EXPLORE</span><h2 class="note-title gjs-t-h2">Color outside <span class="note-title-line">the lines.</span></h2><div aria-hidden="true" class="color-dots"><span class="color-dot"></span><span class="color-dot color-dot--brand"></span><span class="color-dot color-dot--dark"></span></div></article><article class="welcome-note welcome-note--dark gjs-t-border"><span class="note-number note-number--light">02 / CREATE</span><h2 class="note-title gjs-t-h2">Build something <em class="note-title-accent">unexpected.</em></h2><span aria-hidden="true" class="note-spark">✦</span></article></section></main><footer class="welcome-footer"><span>A fresh start. A little imagination.</span><span class="welcome-footer-label">YOURS TO CREATE</span></footer></div></body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Every Peso Counts</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Roboto+Condensed:wght@400;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #e9e6dc;
+  color: #252522;
+  font-family: 'Roboto Condensed', sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --paper: #f8f6ec;
+  --red: #9e2929;
+  --dark: #252522;
+  --green: #65865b;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  border-bottom: 2px solid #333;
+  background: #f8f6ec;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Special Elite', cursive;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #292929;
+  text-decoration: none;
+  margin-left: 22px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.hero {
+  min-height: 600px;
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  background:
+    radial-gradient(#b8b4a8 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  background-color: #e9e6dc;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--paper);
+  border: 2px solid #252522;
+  padding: 9px 16px;
+  font-family: 'Special Elite', cursive;
+  transform: rotate(-2deg);
+}
+
+.hearts {
+  font-size: 25px;
+  margin-left: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .9;
+  font-weight: 900;
+  margin: 35px 0 20px;
+  text-shadow: 4px 4px #c7c4b8;
+}
+
+.hero h1 span {
+  color: var(--red);
+  display: block;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 430px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 15px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid #252522;
+  box-shadow: 5px 5px #252522;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px #252522;
+}
+
+.character {
+  min-height: 430px;
+  background: #d1cec3;
+  border: 3px solid #292929;
+  box-shadow: 12px 12px #9e2929;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.character img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.placeholder {
+  padding: 25px;
+  text-align: center;
+  color: #555;
+  font-family: 'Special Elite', cursive;
+}
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  font-size: 35px;
+  margin-bottom: 10px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #68665e;
+  margin-bottom: 35px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: var(--paper);
+  border: 2px solid #333;
+  padding: 14px;
+  box-shadow: 7px 7px #b3afa3;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.card-image {
+  height: 210px;
+  background:
+    radial-gradient(#aaa69b 1px, transparent 1px);
+  background-size: 9px 9px;
+  background-color: #dedbd0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #68665e;
+  line-height: 1.6;
+}
+
+.red-section {
+  background-color: var(--red);
+  color: white;
+  background-image: radial-gradient(#6e1717 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+
+.red-section .subtitle {
+  color: #f0dada;
+}
+
+.tracker {
+  background: var(--paper);
+  color: #292929;
+  padding: 35px;
+  border: 3px solid #292929;
+  box-shadow: 9px 9px #252522;
+  max-width: 700px;
+  margin: auto;
+  transform: rotate(-1deg);
+}
+
+.tracker h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.tracker p {
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  background: #252522;
+  color: white;
+}
+
+footer p {
+  margin-top: 10px;
+  color: #c7c4b8;
+}
+
+@media (max-width: 700px) {
+  nav {
+    padding: 15px 5%;
+  }
+
+  nav a {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 45px 6%;
+  }
+
+  .character {
+    min-height: 300px;
+  }
+
+  .character img {
+    height: 300px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 55px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">♥ EVERY PESO COUNTS</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#features">GAME</a>
+    <a href="#about">ABOUT</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+
+  <div>
+    <div class="tag">GAME CONCEPT</div>
+    <span class="hearts">❤️ ❤️ ❤️</span>
+
+    <h1>
+      EVERY PESO
+      <span>COUNTS.</span>
+    </h1>
+
+    <p>
+      A game about choices, priorities, and
+      real-life budgeting. Every decision matters.
+      Can you manage your money wisely?
+    </p>
+
+    <a href="#features" class="btn">EXPLORE THE GAME →</a>
+  </div>
+
+  <div class="character">
+    <!-- Replace this area with your anime character picture -->
+    <div class="placeholder">
+      <div style="font-size:65px">♟</div>
+      <h3>YOUR CHARACTER HERE</h3>
+      <p>Upload your anime illustration here.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="features">
+
+  <h2 class="section-title">GAME FEATURES</h2>
+  <p class="subtitle">
+    Explore the different challenges that affect your daily budget.
+  </p>
+
+  <div class="features">
+
+    <div class="card">
+      <div class="card-image">🏛️</div>
+      <h3>Government Policy (SCP)</h3>
+      <p>Discover how government policies and lower fares affect everyday expenses.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-image">🚌</div>
+      <h3>Transportation</h3>
+      <p>Travel costs add up. Make choices while managing your daily allowance.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-image">👛</div>
+      <h3>Allowance</h3>
+      <p>Think carefully about how you spend your limited money.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-image">⛽</div>
+      <h3>Fuel Costs</h3>
+      <p>Understand how increasing fuel prices can affect transportation expenses.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-image">📈</div>
+      <h3>Rising Prices</h3>
+      <p>See how increasing prices affect food and everyday necessities.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-image">📒</div>
+      <h3>Budget Tracker</h3>
+      <p>Track your expenses, plan your spending, and stay within your budget.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section red-section" id="about">
+
+  <h2 class="section-title">EVERY DECISION MATTERS.</h2>
+  <p class="subtitle">
+    Your money, your priorities, your choices.
+  </p>
+
+  <div class="tracker">
+    <h2>Will you choose wisely?</h2>
+    <p>
+      Every peso has value. Learn to balance your needs,
+      manage your allowance, and make smarter financial decisions.
+    </p>
+    <br>
+    <a href="#home" class="btn">BACK TO TOP ↑</a>
+  </div>
+
+</section>
+
+<footer>
+  <h2>EVERY PESO COUNTS ♥</h2>
+  <p>A game about choices, priorities, and real-life budgeting.</p>
+  <p>© 2026 Every Peso Counts</p>
+</footer>
+
+</body>
 </html>
